@@ -1,0 +1,10 @@
+{
+  "no_loop_detection": {
+    "steps": 16,
+    "stop_reason": "budget"
+  },
+  "loop_detection_on": {
+    "steps": 3,
+    "stop_reason": "loop_detected"
+  }
+}

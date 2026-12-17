@@ -207,7 +207,12 @@ like a model). Cross-links to rag_101, decoding_101, rl_101.
 
 Naming is strict: `NN_title.ipynb` with a two-digit prefix `01`..`06` (a convention check).
 Notebooks import from `src/`; they do not redefine library logic inline. Each runs under 4 min
-on the stub. `/compact` at notebook boundaries (see Token rules).
+on the stub (currently 5-7s each). `/compact` at notebook boundaries (see Token rules).
+
+Artifacts: every notebook saves its figures to `outputs/figures/` (PNG, via
+`src.visualisation.save_figure`) and its textual/numerical inputs to `outputs/data/` (JSON).
+Keep the total figure count at or under 19 (currently 14). A first cell adds the repo root to
+`sys.path` so `import src` works when nbconvert runs from `notebooks/`.
 
 ## 9. Streamlit app (`app/streamlit_app.py`)
 
@@ -274,6 +279,12 @@ weak-vs-strong crossover asserted against planted truth. No-answer-leak asserted
 `make test` pass with zero errors. `make conventions` has zero findings. Each notebook runs under
 4 minutes on the stub. All open-source, CPU-only, no GPU, no key, no registration (verified).
 
+Current calibration (24-task suite, 6 seeds/task, `make ci` green, 28 tests): the climb at mid
+competence (0.60) is naive 28% -> +parse 38% -> +verify+retry 84% -> full 89%; the crossover is a
+strong model in the naive harness 60% versus a weak model in the full harness 78%. These are set by
+`config/settings.yaml` (competence presets, failure weights, context thresholds); retune there if
+the suite changes, keeping the climb monotonic and the crossover's margin comfortable.
+
 ## 15. Token rules
 
 - Caveman mode: ON. Code-first, minimal prose, no filler. Say the next action and take it.
@@ -283,7 +294,9 @@ weak-vs-strong crossover asserted against planted truth. No-answer-leak asserted
 
 ## 16. Cross-links
 
-rag_101 (retrieval as a tool the harness calls) - decoding_101 (how the model emits the structured
-output the harness must parse) - rl_101 (the loop as sequential decisions, verification as verbal
-reinforcement) - quantization_101 (the tiny CPU local model). Shared uv / Makefile / ruff / ty /
-pytest tooling across the Dima806 projects.
+Sibling Dima806 repos (use the real repo names when linking):
+`rag_101` (retrieval as a tool the harness calls), `decoding_101` (how the model emits the
+structured output the harness must parse), `reinforcement_learning_101` (the loop as sequential
+decisions, verification as verbal reinforcement; note: the PRD calls this "rl_101"),
+`quantization_101` (the tiny CPU local model), plus `transformers_101` and `tokenization_101` (the
+model internals the harness wraps). Shared uv / Makefile / ruff / ty / pytest tooling across them.

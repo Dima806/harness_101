@@ -50,7 +50,9 @@ select = ["E", "F", "W", "I", "UP", "N", "B", "A", "SIM", "PTH"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401"]       # re-exports from package __init__ files
+"__init__.py" = ["F401"]                      # re-exports from package __init__ files
+"tools/check_conventions.py" = ["E402"]       # sys.path tweak must precede src imports
+"tools/vulture_whitelist.py" = ["F821", "B018"]  # bare-name references are vulture's format
 
 [tool.ruff.lint.isort]
 known-first-party = ["src"]

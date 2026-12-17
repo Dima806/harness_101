@@ -1,0 +1,48 @@
+# harness_101 settings. Loaded by src/config.py (pydantic-settings).
+# Everything the arena needs is here so results are reproducible from one file.
+
+# Global seed: threads through the stub, the tasks, and the failure injection.
+seed: 7
+
+# How many independent seeded trials per task the arena averages over.
+# More trials -> smoother, finer-grained success rates (and a cleaner crossover).
+trials_per_task: 6
+
+# The stub model. competence is P(emit the correct next action) before failures.
+stub:
+  # Named competence presets the arena and notebooks refer to by name.
+  competence_weak: 0.45
+  competence_mid: 0.60
+  competence_strong: 0.85
+  # When the model errs, which failure mode fires (weights, normalised internally).
+  # malformed is the largest share on purpose: much "model failure" is unparsed output.
+  failure_weights:
+    malformed: 0.55   # valid intent, broken formatting -> the repair layer fixes it for free
+    wrong_final: 0.20  # answer not grounded in the tool result -> verification catches it
+    wrong_tool: 0.15   # wrong tool or wrong args -> the tool errors, retry recovers
+    spin: 0.10         # a no-op that does not progress -> loop detection / budget stops it
+  # Lost-in-the-middle: competence decays as the CONVERSATION (transcript minus the fixed
+  # system prompt) grows. Context management keeps it small, so the penalty stays near zero.
+  context_penalty_floor: 0.35      # competence multiplier never drops below this
+  context_penalty_chars: 160       # per this many chars over the soft limit, lose 0.15
+  context_soft_limit_chars: 380    # conversation size below which there is no penalty
+
+# Harness budgets and layer defaults.
+harness:
+  max_steps_naive: 16     # a bare loop still needs a hard stop so it cannot hang
+  max_steps_full: 8       # a managed loop needs far fewer steps
+  max_retries: 3          # bounded error-feedback attempts
+  loop_window: 3          # how many recent actions loop detection compares
+  float_tolerance: 1.0e-6 # tolerance for grounded-answer verification on floats
+
+# Context manager thresholds (full harness).
+context:
+  max_transcript_chars: 1100  # truncate older assistant turns past this (total, incl. system)
+  tool_output_cap_chars: 120  # keep bulky tool output out: replace with a short handle past this
+
+# Optional local model (realism notebook only; never on the core path).
+local_model:
+  repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+  filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  context_length: 2048
+  max_tokens: 256

@@ -1,0 +1,13 @@
+{
+  "description": "Tiny synthetic almanac for harness_101. Each entry has exactly one number. No entry contains a grader's answer (the no-answer-leak rule): task answers are computed from these facts, never the facts themselves.",
+  "documents": [
+    "Zubrowka, the old mountain capital of the republic, was first chartered as a free city in the year 1868 according to the keeper of the almanac.",
+    "The Grand Library of Lutzk, famed for its reading rooms and brass lamps, was completed and opened to scholars in the spring of 1902.",
+    "Mount Gabelmeister, the tallest peak in the eastern range and a favourite of climbers, rises to a height of 2743 metres above the valley floor.",
+    "The Trans-Alpine railway that threads the high passes between the valleys opened to passengers in 1924 after many years of difficult tunnelling.",
+    "The annual Confectioners' Fair held each autumn in the spa town of Nebelsbad has drawn pastry bakers from across the region since 1889.",
+    "The great bridge over the river near Ruritania town, a marvel of early engineering, spans a width of 512 metres from bank to bank.",
+    "The old hilltop observatory above the capital recorded its very first careful measurement of the night sky in the clear winter of 1791.",
+    "The republic's written constitution, much debated and often amended since, was originally ratified by the grand assembly in 1846."
+  ]
+}

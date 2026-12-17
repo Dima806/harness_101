@@ -1,0 +1,40 @@
+{
+  "wrong_cases": [
+    {
+      "answer": "41",
+      "observations": [
+        "44"
+      ]
+    },
+    {
+      "answer": "100",
+      "observations": [
+        "98.6"
+      ]
+    },
+    {
+      "answer": "7",
+      "observations": [
+        "60"
+      ]
+    },
+    {
+      "answer": "123",
+      "observations": [
+        "178"
+      ]
+    },
+    {
+      "answer": "500",
+      "observations": [
+        "2700"
+      ]
+    },
+    {
+      "answer": "guess",
+      "observations": []
+    }
+  ],
+  "mechanical_accept_rate": 0.0,
+  "model_based_accept_rate": 1.0
+}

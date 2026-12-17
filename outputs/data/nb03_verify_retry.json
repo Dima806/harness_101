@@ -1,0 +1,14 @@
+{
+  "+ parse": {
+    "solved": 0.3819444444444444,
+    "confident_wrong": 0.4791666666666667
+  },
+  "+ verify\n(withhold)": {
+    "solved": 0.3819444444444444,
+    "confident_wrong": 0.0
+  },
+  "+ verify\n+ retry": {
+    "solved": 0.8402777777777778,
+    "confident_wrong": 0.0
+  }
+}

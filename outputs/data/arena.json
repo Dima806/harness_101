@@ -1,0 +1,62 @@
+[
+  {
+    "config_name": "naive",
+    "competence": 0.6,
+    "success_rate": 0.2777777777777778,
+    "avg_steps": 1.8888888888888888,
+    "avg_retries": 0.0,
+    "avg_peak_chars": 918.4722222222222,
+    "n_trials": 144,
+    "per_kind": {
+      "arithmetic": 0.3333333333333333,
+      "units": 0.4166666666666667,
+      "corpus": 0.16666666666666666,
+      "kvstore": 0.19444444444444445
+    }
+  },
+  {
+    "config_name": "+parse",
+    "competence": 0.6,
+    "success_rate": 0.3819444444444444,
+    "avg_steps": 2.173611111111111,
+    "avg_retries": 0.0,
+    "avg_peak_chars": 959.3402777777778,
+    "n_trials": 144,
+    "per_kind": {
+      "arithmetic": 0.4166666666666667,
+      "units": 0.5,
+      "corpus": 0.3055555555555556,
+      "kvstore": 0.3055555555555556
+    }
+  },
+  {
+    "config_name": "+verify+retry",
+    "competence": 0.6,
+    "success_rate": 0.8402777777777778,
+    "avg_steps": 3.6458333333333335,
+    "avg_retries": 1.1458333333333333,
+    "avg_peak_chars": 1202.75,
+    "n_trials": 144,
+    "per_kind": {
+      "arithmetic": 0.8888888888888888,
+      "units": 0.8888888888888888,
+      "corpus": 0.7777777777777778,
+      "kvstore": 0.8055555555555556
+    }
+  },
+  {
+    "config_name": "full",
+    "competence": 0.6,
+    "success_rate": 0.8888888888888888,
+    "avg_steps": 3.4583333333333335,
+    "avg_retries": 0.9583333333333334,
+    "avg_peak_chars": 1050.0555555555557,
+    "n_trials": 144,
+    "per_kind": {
+      "arithmetic": 0.8611111111111112,
+      "units": 0.8888888888888888,
+      "corpus": 0.9722222222222222,
+      "kvstore": 0.8333333333333334
+    }
+  }
+]

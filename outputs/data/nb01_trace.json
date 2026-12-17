@@ -1,0 +1,38 @@
+{
+  "task_id": "corpus_01",
+  "prompt": "Find the year Zubrowka was first chartered, then report how many years before the 2046 bicentennial that was.",
+  "answer": "178",
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You solve one task using tools. Think, then act, one step at a time.\n\nTools:\n- calculator: Evaluate an arithmetic expression over numbers. Args (JSON keys): expression\n- units: Convert units (c_to_f, f_to_c, km_to_mi, kg_to_lb) or days_between. Args (JSON keys): op, value, date_a, date_b\n- corpus_search: Search the bundled corpus and return the best-matching document. Args (JSON keys): query\n- kvstore: Read ('get') or write ('set') a value by key in a sandboxed store. Args (JSON keys): op, key, value\n\nEach turn reply exactly:\nThought: <reasoning>\nAction: <tool name>\nAction Input: <JSON object of arguments>\nWhen you can answer, reply instead:\nThought: <reasoning>\nFinal Answer: <value>\n\n[task_id=corpus_01]"
+    },
+    {
+      "role": "user",
+      "content": "Find the year Zubrowka was first chartered, then report how many years before the 2046 bicentennial that was."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: I will use corpus_search to make progress.\nAction: corpus_search\nAction Input: {\"query\": \"Zubrowka chartered free city year almanac\"}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: Zubrowka, the old mountain capital of the republic, was first chartered as a free city in the year 1868 according to the keeper of the almanac."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: I will use calculator to make progress.\nAction: calculator\nAction Input: {\"expression\": \"2046 - 1868\"}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: 178"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: The tool result is the answer.\nFinal Answer: 178"
+    }
+  ],
+  "final_answer": "178",
+  "stop_reason": "final",
+  "steps": 3
+}

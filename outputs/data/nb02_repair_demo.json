@@ -1,0 +1,23 @@
+{
+  "fenced JSON": {
+    "repair_off": "error",
+    "repair_on": "tool",
+    "args": {
+      "expression": "3 * 14 + 2"
+    }
+  },
+  "trailing prose": {
+    "repair_off": "error",
+    "repair_on": "tool",
+    "args": {
+      "expression": "3 * 14 + 2"
+    }
+  },
+  "single quotes": {
+    "repair_off": "error",
+    "repair_on": "tool",
+    "args": {
+      "expression": "3 * 14 + 2"
+    }
+  }
+}

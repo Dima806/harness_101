@@ -41,7 +41,7 @@ tasks: ## Run the arena across harness configs on the stub model
 notebooks: ## Execute all notebooks (stub model)
 	@for nb in notebooks/0*.ipynb; do \
 		echo "▶ Executing $$nb ..."; \
-		uv run jupyter nbconvert --to notebook --execute \
+		uv run jupyter nbconvert --to notebook --execute --inplace \
 			--ExecutePreprocessor.timeout=240 "$$nb" || exit 1; \
 	done
 	@echo "\n✅ All notebooks executed."
